@@ -1,0 +1,163 @@
+<header>
+  <div class="encabezado">
+    <span class="etiqueta">PLATAFORMA DE CONSULTAS</span>
+    <h1>Sistema de Consultas Vehiculares</h1>
+    <p>Servicios de información tributaria y tránsito</p>
+  </div>
+</header>
+
+<main>
+
+  <section class="tarjeta">
+
+    <span class="numero">01 / SRI</span>
+    <h2>Consulta de contribuyente</h2>
+    <p>Verificación de RUC de personas naturales.</p>
+
+    <label>Correo electrónico</label>
+    <input type="email"
+           [(ngModel)]="correo"
+           placeholder="usuario@correo.com">
+
+    <label>Número de RUC</label>
+    <input type="text"
+           [(ngModel)]="ruc"
+           maxlength="13"
+           placeholder="Ingrese los 13 dígitos">
+
+    <button (click)="consultarRuc()">
+      Consultar contribuyente
+    </button>
+
+    <p class="mensaje">{{ mensajeRuc }}</p>
+
+    <pre *ngIf="resultadoRuc !== null">{{ resultadoRuc | json }}</pre>
+
+  </section>
+
+  <section class="tarjeta">
+
+    <span class="numero">02 / SRI</span>
+    <h2>Consulta vehicular</h2>
+    <p>Verificación de placa y datos del vehículo.</p>
+
+    <label>Placa del vehículo</label>
+
+    <input type="text"
+           [(ngModel)]="placa"
+           placeholder="ABC1234">
+
+    <button (click)="consultarVehiculo()">
+      Consultar vehículo
+    </button>
+
+    <p class="mensaje">{{ mensajeVehiculo }}</p>
+
+    <pre *ngIf="resultadoVehiculo !== null">{{ resultadoVehiculo | json }}</pre>
+
+    <hr>
+
+    <h3>Valores de matrícula</h3>
+
+    <label>Código del vehículo</label>
+
+    <input type="text"
+           [(ngModel)]="codigo"
+           placeholder="Ingrese el código">
+
+    <button (click)="consultarMatricula()">
+      Consultar matrícula
+    </button>
+
+    <p class="mensaje">{{ mensajeMatricula }}</p>
+
+    <pre *ngIf="resultadoMatricula !== null">{{ resultadoMatricula | json }}</pre>
+
+  </section>
+
+  <section class="tarjeta completa">
+
+    <span class="numero">03 / AMT</span>
+    <h2>Consultas de tránsito</h2>
+
+    <p>
+      Importación manual de resultados y almacenamiento
+      en Upstash Redis Cloud.
+    </p>
+
+    <a class="enlace"
+       href="https://servicios.axiscloud.ec/AutoServicio/inicio.jsp?ps_empresa=03"
+       target="_blank"
+       rel="noopener noreferrer">
+      Abrir portal de consultas AMT
+    </a>
+
+    <label>Respuesta JSON de AMT</label>
+
+    <textarea [(ngModel)]="jsonAmt"
+              rows="8"
+              placeholder="Ingrese el JSON obtenido del portal">
+    </textarea>
+
+    <div class="botones">
+
+      <button (click)="procesarAmt()">
+        Procesar y guardar
+      </button>
+
+      <button class="secundario" (click)="cargarEjemplo()">
+        Cargar datos ficticios
+      </button>
+
+    </div>
+
+    <label>Identificador de consulta</label>
+
+    <input type="text"
+           [(ngModel)]="idConsulta"
+           placeholder="Identificador generado">
+
+    <button (click)="consultarCache()">
+      Recuperar desde caché
+    </button>
+
+    <p class="mensaje">{{ mensajeAmt }}</p>
+
+    <pre *ngIf="resultadoAmt !== null">{{ resultadoAmt | json }}</pre>
+
+  </section>
+
+  <section class="tarjeta completa">
+
+    <span class="numero">04 / ANT</span>
+
+    <h2>Consulta de licencia de conducir</h2>
+
+    <p>
+      Consulta de información de tránsito mediante
+      la Agencia Nacional de Tránsito.
+    </p>
+
+    <label>Número de cédula</label>
+
+    <input type="text"
+           [(ngModel)]="cedulaAnt"
+           maxlength="10"
+           placeholder="Ingrese los 10 dígitos">
+
+    <button (click)="consultarAnt()">
+      Consultar ANT
+    </button>
+
+    <p class="mensaje">{{ mensajeAnt }}</p>
+
+    <pre *ngIf="resultadoAnt !== null">{{ resultadoAnt | json }}</pre>
+
+  </section>
+
+</main>
+
+<footer>
+  <p>Sistema de Consultas Vehiculares</p>
+  <span>Angular · Spring Boot · Upstash Redis Cloud</span>
+</footer>

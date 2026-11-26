@@ -1,0 +1,30 @@
+# IntelliJ
+.idea/
+*.iml
+out/
+
+# Java y Maven
+**/target/
+**/build/
+**/.gradle/
+
+# Angular
+**/node_modules/
+**/dist/
+**/.angular/
+**/coverage/
+
+# Credenciales privadas
+redis-local.properties
+.env
+.env.*
+*.log
+
+# Entornos Python de prueba
+prueba-ant/
+prueba-ant312/
+**/__pycache__/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
